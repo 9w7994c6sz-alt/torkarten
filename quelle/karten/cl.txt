@@ -1,0 +1,186 @@
+@Vh0gj7PZ5iY|UEFA||2
+2|Bale|Real Madrid|Liverpool|2017|63-64
+30|Rashford|Newcastle|Barcelona|2025
+54|Akliouche|Monaco|Barcelona|2024
+66|Cristiano Ronaldo|Real Madrid|Sporting|2016
+86|Provedel|Lazio|Atl|2023
+98|Oscar|Chelsea|Juventus|2012|32-34
+130|Ait El Hadj|PSV|Union|2025
+154|Messi|Barcelona|PSV|2018|31-33
+166|Tosun|Porto|Beşiktaş|2017
+178|Tetê|Galatasaray|København|2023
+198|Modri|Real Madrid|Shakhtar|2020
+208|Grealish|Manchester City|Leipzig|2021
+222|Yaya Tour|Plze|Manchester City|2013
+238|Mariano|Real Madrid|Roma|2018
+250|Kvaratskhelia|Paris|Atalanta|2025
+274|Messi|Barcelona|Manchester United|2010
+310|Danjuma|Atl|Brugge|2018
+354|Messi|Paris|Barcelona|2014
+390|Keane|Sturm|Manchester United|1999
+442|Valbuena|Liverpool|Marseille|2007
+474|De Bruyne|Manchester City|Shakhtar|2017
+506|Delaney|København|Brugge|2016
+550|Dur|Aston Villa|Bayern|2024
+582|Ziyech|Valencia|Ajax|2019
+622|Draxler|Basel|Schalke|2013
+678|lvarez|Leipzig|Manchester City|2023
+774|Addai|Qarabağ|København|2025
+830|Mand|Juventus|Real Madrid|2016
+862|Ibrahimovi|Anderlecht|Paris|2013|35-37
+886|Sabitzer|Leipzig|Zenit|2019
+898|Džeko|Chelsea|Roma|2017|63-65
+910|Gabriel Jesus|Sevilla|Arsenal|2023
+926|Jarni|Real Madrid|Sturm|1998
+966|Pirlo|Real Madrid|Milan|2009
+998|Kežman|PSV|Manchester United|2000
+1014|Ke|Atl|Liverpool|2021|12-14
+1026|Haaland|Manchester City|Sparta|2024|57-59
+1046|Lautaro|Real Madrid|Inter|2020
+1066|Messi|Barcelona|Manchester United|2008
+1090|Weah|PSV|Juventus|2024
+1142|Babel|Lyon|Liverpool|2009
+1222|Bale|Legia|Real Madrid|2016
+1254|Hugo Almeida|Inter|Porto|2005
+1338|Ibrahimovi|Inter|CSKA M|2007
+1378|Ronaldinho|Barcelona|Milan|2004
+1414|hn|Celtic|Leipzig|2024
+1466|Yamal|Brugge|Barcelona|2025
+1510|Lucho|Hamburg|Porto|2006
+1662|Haaland|Manchester City|Dortmund|2022
+1778|Lewandowski|Dinamo Kiev|Bayern|2021
+1802|Samard|Young Boys|Atalanta|2024
+1818|Thiago|Liverpool|Porto|2021
+1838|Martinelli|Arsenal|Lens|2023
+1878|Mex|Anderlecht|Milan|2012
+1894|Davids|Milan||1996
+1914|Dybala|Juventus|Atl|2019
+1970|Nakamura|Celtic|Manchester United|2006
+1982|Cristiano Ronaldo|Manchester United|Sporting|2007
+2010|Eze|Arsenal|Leverkusen|2025
+2046|Kak|Milan|Celta|2003
+2138|Ramsey|Galatasaray|Arsenal|2014|28-30
+2170|Dalmat|PSV|Bordeaux|2006
+2202|Lino|Atl|Lazio|2023
+2250|Bressan|Fiorentina|Barcelona|1999
+2322|Gerrard|Liverpool|Olympiakos|2004
+2346|Mbapp|Juventus|Paris|2022
+2402|Pearce|Newcastle|Dinamo Kiev|1997
+2438|Asensio|Real Madrid|Inter|2021
+2482|Weah|Paris|Spartak|1994
+2522|lson|Manchester United|Benfica|2006
+2598|Portillo|Brugge|Bayern|2005
+2642|Niko Kova|Bayern|Lens|2002
+2674|Choupo|Bayern|Inter|2022
+2842|Casemiro|Real Madrid|Napoli|2016
+2862|Robben|Bayern|Arsenal|2016
+2878|Lautaro|Liverpool|Inter|2021
+2900|Ibrahimovi|Leverkusen|Paris|2013|41-43
+2906|Giroud|Atl|Chelsea|2020
+2946|Mbapp|Paris|Real Madrid|2021
+2986|Meijer|Benfica|Brugge|2022
+3002|Tadi|Real Madrid|Ajax|2018
+3102|Taremi|Chelsea|Porto|2020
+3118|Giroud|Napoli|Milan|2022
+3142|Robben|Manchester United|Bayern|2009
+3162|Cristiano Ronaldo|Juventus|Real Madrid|2017|63-65
+3186|Messi|Barcelona|Manchester United|2018|15-17
+3203|Ronaldo|Manchester United|Real Madrid|2002|58-60
+3226|Luis Garc|Liverpool|Juventus|2004
+3274|Rodri|Manchester City|Bayern|2022
+3290|Vitinha|Barcelona|Paris|2023
+3338|Messi|Real Madrid|Barcelona|2010|86-88
+3379|Kak|Manchester United|Milan|2006|36-38
+3402|Essien|Chelsea|Barcelona|2008
+3486|Basler|Bayern|Dinamo Kiev|1998
+3514|Scholes|Manchester United|Barcelona|2007
+3534|Koeman|Barcelona|Porto|1993
+3566|Origi|Liverpool|Barcelona|2018|78-80
+3606|Cristiano Ronaldo|Arsenal|Manchester United|2008|10-12
+@rFfomw-Z4uE|Real Madrid|emb|0
+0|Zidane|Real Madrid|Leverkusen|2001
+@BE5jRBS9gTE|Amazon Prime Video Sport|emb|0
+550|Solskj|Manchester United|Bayern|1998
+@eOdW6eOGBWo|Prime Video Sport Deutschland|emb|0
+178|Robben|Dortmund|Bayern|2012
+@ZWYGRehfmR4|Chelsea Football Club|emb|0
+420|Drogba|Bayern|Chelsea|2011
+@U3_EgMWsM6Q|Amazon Prime Video Sport|emb|0
+137|Ramos|Real Madrid|Atl|2013
+@7H56QszsqsI|CBS Sports Golazo|emb|0
+0|Cristiano Ronaldo|Porto|Manchester United|2008
+@oTYzWpSstvc|CBS Sports Golazo|emb|0
+0|Iniesta|Chelsea|Barcelona|2008
+@m47Wd-U4Br8|CBS Sports Golazo|emb|0
+0|Cristiano Ronaldo|Manchester United|Chelsea|2007
+@EASGscezljI|CBS Sports Golazo|emb|0
+0|Henry|Real Madrid|Arsenal|2005
+@-zgjQ2nep5A|CBS Sports Golazo|emb|0
+0|Gerrard|Liverpool|Milan|2004
+@6aqhWJ5GblE|UEFA||0
+0|Mijatovi|Real Madrid|Juventus|1997
+@fygu4KrxJqc|UEFA||0
+0|Ronaldinho|Chelsea|Barcelona|2004|37-39
+@duMSuBVlG4Y|UEFA||0
+0|Ra|Manchester United|Real Madrid|1999|49-54
+@CMfvERZr56k|UEFA||0
+0|Eto|Barcelona|Panathinaikos|2005|1-50
+@GUX5EFxBOMs|UEFA||0
+0|Adebayor|Arsenal|Liverpool|2007
+@n38LNA1wrnw|UEFA||0
+0|Boateng|Milan|Arsenal|2011
+@21rjSEuf6fA|UEFA||0
+0|Crouch|Liverpool|Galatasaray|2006
+@lOYegEVzN24|UEFA||0
+0|Savi|Milan|Barcelona|1993
+@oVI9Diwmv2M|UEFA||0
+0|Ricken|Dortmund|Juventus|1996
+@qQT73Gv-OAU|UEFA||0
+0|irkov|CSKA M|Hamburg|2006
+@VbuO2Y6IIqI|UEFA||0
+0|L|Valencia|PSV|1999
+@tn6FtGrGQiA|UEFA||0
+0|R|Barcelona|Rubin|2009|1-5
+@bmbf1LG9UD8|UEFA||0
+0|Hern|Real Madrid|Atl|2014
+@Uf-6aRJk8q0|UEFA||0
+0|Eto|Barcelona|Arsenal|2005
+0|Belletti|Barcelona|Arsenal|2005
+0|Campbell|Barcelona|Arsenal|2005
+@GieEKm5HI8o|UEFA||0
+0|Lampard|Manchester United|Chelsea|2007
+@1ahQNqglBJI|UEFA||0
+0|Milito|Bayern|Inter|2009|34-36
+0|Milito|Bayern|Inter|2009|69-71
+@dg5XxDBFi0c|UEFA||0
+0|Villa|Barcelona|Manchester United|2010
+0|Rooney|Barcelona|Manchester United|2010
+@lBP7QQYN1IU|UEFA||0
+0|ller|Bayern|Chelsea|2011
+@wA4ChhQ38GQ|UEFA||0
+0|Mand|Dortmund|Bayern|2012
+0|ndo|Dortmund|Bayern|2012
+@Ji021RYgGXQ|UEFA||0
+0|God|Real Madrid|Atl|2013
+@eV3MOoAbv0w|UEFA||0
+0|Rakiti|Juventus|Barcelona|2014
+0|Neymar|Juventus|Barcelona|2014
+@dgY-w3meEu8|UEFA||0
+0|Ramos|Real Madrid|Atl|2015
+@XrKBZS-IWoQ|UEFA||0
+0|Casemiro|Juventus|Real Madrid|2016
+@pl7GmELG9LA|UEFA||0
+0|Salah|Tottenham|Liverpool|2018
+0|Origi|Tottenham|Liverpool|2018
+@HB3JnHb_IG4|UEFA||0
+0|Inzaghi|Milan|Liverpool|2006|81-83
+@NheGyuANjiI|UEFA||0
+0|McManaman|Real Madrid|Valencia|1999
+@LmJ5sOKkXh4|UEFA||0
+0|Desailly|Milan|Barcelona|1993
+@QTLzlr-mJbo|CBS Sports Golazo|emb|0
+0|Bale|Real Madrid|Liverpool|2017|63-64
+@c_JlCriK3fY|Real Madrid|emb|0
+0|Cristiano Ronaldo|Juventus|Real Madrid|2017|63-65
+@buoMlAshKXQ|Liverpool FC|emb|0
+74|Origi|Liverpool|Barcelona|2018|78-80
