@@ -88,7 +88,7 @@ const vLocal=()=>vChrono(G,G.t,(a,s)=>{if(a==='put'){rput(G,s);if(G.res?.ok&&G.t
 
 // ---------- Online-Raum: Gerät des Gastgebers führt das Spiel. Nachrichten laufen verschlüsselt über öffentliche Vermittlungsserver (MQTT über WebSocket),
 // nicht direkt von Gerät zu Gerät: Direktverbindungen scheitern in vielen Handy- und Firmennetzen.
-let N=null;const SK='torkarten-raum',RELAYS=window.RELAYS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+let N=null;const SK='torkarten-raum',RELAYS=window.RELAYS||['wss://public:public@public.cloud.shiftr.io:443/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt'];
 const hex=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>x.toString(16).padStart(2,'0')).join('');
 const cid=(()=>{let c;try{c=sessionStorage.getItem('torkarten-cid')}catch(e){}if(!c){c=hex(8);try{sessionStorage.setItem('torkarten-cid',c)}catch(e){}}return c})();
 const keep=()=>{try{sessionStorage.setItem(SK,JSON.stringify({code:N.code,host:N.host,g:N.host?N.g:null}))}catch(e){}};
@@ -97,13 +97,13 @@ const inRoom=()=>location.hash.toLowerCase()==='#raum-'+N?.code.toLowerCase();
 const redraw=()=>{if(inRoom())draw()};
 const awake=()=>{navigator.wakeLock?.request('screen').catch(()=>{})};
 // Verbindung zu allen Vermittlungsservern gleichzeitig: einer reicht. seq macht doppelte und verspätete Nachrichten unschädlich.
-const wire=(n,sub,onMsg,onUp,onDown)=>{n.cl=[];n.sq=0;const T=new TextEncoder,H=t=>crypto.subtle.digest('SHA-256',T.encode(t));let last={};
+const wire=(n,sub,onMsg,onUp,onDown)=>{n.cl=[];n.sq=0;n.bad=0;const T=new TextEncoder,H=t=>crypto.subtle.digest('SHA-256',T.encode(t));let last={};
  const ready=(async()=>{n.base='torkarten/'+[...new Uint8Array(await H('torkarten-topic-'+n.code))].slice(0,12).map(x=>x.toString(16).padStart(2,'0')).join('')+'/';n.key=await crypto.subtle.importKey('raw',await H('torkarten-key-'+n.code),'AES-GCM',false,['encrypt','decrypt'])})();
  n.tx=async(to,o)=>{const q=n.sq=Math.max(n.sq+1,Date.now());await ready;const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},n.key,T.encode(JSON.stringify({...o,f:cid,q})))),b=new Uint8Array(12+ct.length);b.set(iv);b.set(ct,12);for(const l of n.cl)try{l.c.send(n.base+to,b,0,false)}catch(e){}};
- const con=u=>{if(N!==n)return;let gone=false;const c=new Paho.Client(u,'tk'+hex(9)),l={c,kill(fast){try{c.disconnect()}catch(e){}again(fast)}};
-  const again=fast=>{if(gone)return;gone=true;n.cl=n.cl.filter(x=>x!==l);if(N!==n)return;if(!n.cl.length)onDown();setTimeout(()=>con(u),fast===true?0:2500)};
+ const con=u=>{if(N!==n)return;let gone=false;const w=new URL(u),c=new Paho.Client(u.replace(/\/\/.*@/,'//'),'tk'+hex(9)),l={c,kill(fast){try{c.disconnect()}catch(e){}again(fast)}};
+  const again=fast=>{if(gone)return;gone=true;n.cl=n.cl.filter(x=>x!==l);if(N!==n)return;if(!n.cl.length&&++n.bad>=RELAYS.length)onDown();setTimeout(()=>con(u),fast===true?0:2500)};
   c.onConnectionLost=()=>again();c.onMessageArrived=async m=>{let d;try{const b=m.payloadBytes;d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},n.key,b.slice(12))))}catch(e){return}if(N!==n||!d||typeof d!=='object'||typeof d.f!=='string'||!/^[0-9a-f]{16}$/.test(d.f)||!(d.q>(last[d.f]||0)))return;last[d.f]=d.q;onMsg(d)};
-  try{c.connect({timeout:8,keepAliveInterval:20,onFailure:()=>again(),onSuccess(){if(N!==n)return l.kill();c.subscribe(n.base+sub,{onSuccess(){if(gone||N!==n)return;n.cl.push(l);onUp()},onFailure:()=>l.kill()})}})}catch(e){again()}};
+  try{c.connect({timeout:8,keepAliveInterval:20,...(w.username?{userName:w.username,password:w.password}:{}),onFailure:()=>again(),onSuccess(){if(N!==n)return l.kill();c.subscribe(n.base+sub,{onSuccess(){if(gone||N!==n)return;n.bad=0;n.cl.push(l);onUp()},onFailure:()=>l.kill()})}})}catch(e){again()}};
  ready.then(()=>RELAYS.forEach(con))};
 // Handy war gesperrt oder in einer anderen App: Leitungen sofort neu aufbauen
 let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hid=Date.now();return}if(N){awake();if(hid&&Date.now()-hid>5000)[...N.cl].forEach(l=>l.kill(true))}});
@@ -118,13 +118,13 @@ const hostRoom=(code,g)=>{quit();const n=N={code,host:true,conns:new Map(),st:'R
   if(d.bye)return off(id);
   if(typeof d.join==='string'){let ch=false;if(i<0){if(g.gid)return n.tx('g/'+id,{no:'Das Spiel läuft schon. Warte auf die nächste Runde.'});if(g.pls.length>=4)return n.tx('g/'+id,{no:'Der Raum ist voll (höchstens 4 Spieler).'});let nm=d.join.trim().slice(0,18)||'Gast';while(g.pls.some(x=>x.n===nm))nm=nm.slice(0,16)+' 2';g.pls.push({n:nm,cid:id,on:true});g.goal=null;ch=true}else if(!g.pls[i].on){g.pls[i].on=true;ch=true}n.conns.set(id,Date.now());return ch?cast():tell(id)}
   if(i>0&&n.conns.has(id)){n.conns.set(id,Date.now());if(d.mv===g.moves)apply(i,d.a,d.s);else tell(id)}},
-  ()=>{if(n.st){n.st='';redraw()}},()=>{n.st='Keine Verbindung zum Internet. Neuer Versuch läuft …';redraw()});
+  ()=>{if(n.st){n.st='';redraw()}},()=>{n.st='Keine Verbindung zum Spielserver. Neuer Versuch läuft …';redraw()});
  let tk=Date.now();n.iv=setInterval(()=>{const t=Date.now(),slept=t-tk>9000;tk=t;for(const [id,s] of n.conns){if(slept)n.conns.set(id,t);else if(t-s>14000)off(id)}},3000)};
 // own: Der Raumcode gehört zu diesem Gerät. Antwortet dort schon ein anderer Tab, wird mitgespielt, sonst eröffnet dieser Tab den Raum.
 const joinRoom=(code,own)=>{quit();const n=N={code,host:false,st:'Verbinde mit dem Raum …'};keep();awake();let heard=Date.now(),ever=false,sig='';const hi=()=>{if(!n.no)n.tx('h',{join:S.user})};
  wire(n,'g/'+cid,d=>{heard=Date.now();if(d.no){n.st=d.no;n.g=null;n.no=true;return redraw()}if(!d.g||!Array.isArray(d.g.pls))return;const g=d.g;if([...(g.deck||[]),...g.pls.flatMap(p=>p.line||[]),...(g.res?[g.res.id]:[])].some(i=>!by(i))){n.st='Bitte lade die Seite neu, es gibt eine neue Version.';return redraw()}
    ever=true;const k=JSON.stringify([g,d.me]);if(k===sig&&!n.st)return;sig=k;n.st='';n.g=g;n.me=d.me;hook(g,d.me);redraw()},
-  ()=>{hi();if(own&&!n.t0)n.t0=setTimeout(()=>{if(N===n&&!ever&&!n.no){hostRoom(code);redraw()}},3000)},()=>{n.st='Keine Verbindung zum Internet. Neuer Versuch läuft …';redraw()});
+  ()=>{hi();if(own&&!n.t0)n.t0=setTimeout(()=>{if(N===n&&!ever&&!n.no){hostRoom(code);redraw()}},3000)},()=>{n.st='Keine Verbindung zum Spielserver. Neuer Versuch läuft …';redraw()});
  n.iv=setInterval(()=>{hi();if(n.no||!n.cl.length||Date.now()-heard<(ever?13000:8000))return;const s=ever?'Der Gastgeber ist gerade nicht erreichbar. Sobald er die Seite wieder öffnet, geht es weiter.':'Raum nicht gefunden. Stimmt der Code, und hat der Gastgeber die Seite offen? Neuer Versuch läuft …';if(n.st!==s){n.st=s;redraw()}},4000)};
 const vRaum=code=>{code=code.toUpperCase();if(!window.Paho){m.innerHTML='<h1>Online nicht verfügbar</h1><p>Gemeinsam spielen geht nur in der Webversion ohne Claude.</p>';return}
  if(!N||N.code!==code){let k;try{k=JSON.parse(sessionStorage.getItem(SK))}catch(e){}if(k?.code===code&&k.host&&k.g)hostRoom(code,k.g);else if(k?.code!==code&&code===myCode())joinRoom(code,true);else joinRoom(code)}
